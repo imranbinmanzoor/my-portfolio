@@ -10,6 +10,18 @@ const stripScripts = html => html.replace(/<(script|style|template)\b[\s\S]*?<\/
 const text = html => stripScripts(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 
 export function checkSite({check, htmlFiles, files}) {
+  check('Keyflow: the free download matches the published version, size and release checksum', () => {
+    const html = read('dist/keyflow/index.html');
+    const pkg = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const href = '/keyflow/Keyflow-' + pkg.softwareVersion + '-Setup-x64.exe';
+    assert(read('dist/index.html').includes('href="/keyflow/"'));
+    assert.equal(pkg.downloadUrl, 'https://imranbinmanzoor.com' + href);
+    assert.equal(pkg.offers.price, 0);
+    assert(html.includes('href="' + href + '" download'));
+    assert(html.includes((fs.statSync('dist' + href).size / 1e6).toFixed(1) + ' MB'));
+    assert.equal(html.match(/<code id="sha256">([0-9A-F]{64})<\/code>/)[1], sha('dist' + href).toUpperCase());
+  });
+
   check('Locked mathematics sources are byte-identical to the recorded hashes', () => {
     const {files: locked} = JSON.parse(read('tests/locked-sources.json'));
     for (const [file, hash] of Object.entries(locked)) assert.equal(sha(file), hash, `${file} changed`);
