@@ -4,4 +4,3 @@
 *.png -text
 *.jpg -text
 *.pdf -text
-*.exe binary

@@ -1,17 +1,12 @@
 # Project state
 
-## Keyflow for Windows (2026-12-14)
+## Portfolio download removal (2026-12-16)
 
-The first card in Projects links to `/keyflow/`. The owner chose to offer the
-full standalone x64 version free on the website. The Store listing is separate.
-The versioned installer in `public/keyflow/` is unsigned. For future releases,
-check the binary against the release SHA256SUMS, update the direct link, size,
-hash, software metadata and sitemap dates, and keep the page URL stable.
-The site check verifies the installer digest against the displayed checksum.
-
-Local checks passed for the installer, the setup instructions and
-the gallery. Edge viewport checks covered 320 to 1440 px. Previous production
-source for rollback via the Pages workflow is `8fcb723fe53f4ea6d672202af92ea8739e7094f1`.
+The owner withdrew the standalone Windows app from this site. The landing page,
+installer, screenshots, icon, related code and homepage card have been removed.
+The homepage and sitemap dates reflect the removal. The previous commit
+`a5df2ea1e3911d5cb29990555d4cd3d0c17288ae` includes the withdrawn download.
+For a rollback that keeps it offline, use `8fcb723fe53f4ea6d672202af92ea8739e7094f1`.
 
 ## Previous release
 
